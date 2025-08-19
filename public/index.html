@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Casino Weekly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔐 Login -->
+  <section id="login-section">
+    <h2>Accedi</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </section>
+
+  <!-- 🎰 Giochi e contenuti -->
+  <div id="main-content" class="hidden">
+
+    <!-- 🏠 Home -->
+    <section id="home">
+      <h2>Benvenuto nel Casino Weekly</h2>
+      <p>Ogni settimana si parte con 100€, chi ha più saldo domenica sera vince!</p>
+    </section>
+
+    <!-- 👤 Account -->
+    <section id="account">
+      <h2>Il tuo Account</h2>
+      <p><strong>Utente:</strong> <span id="user-info"></span></p>
+      <p><strong>Saldo:</strong> <span id="balance">100€</span></p>
+      <button onclick="logout()">🚪 Logout</button>
+    </section>
+
+    <!-- 🎰 Slot Machine -->
+    <section id="slot">
+      <h2>Slot Machine</h2>
+      <button onclick="startSlot()">🎰 Gira!</button>
+      <div id="slot-area"></div>
+    </section>
+
+    <!-- 🃏 Blackjack -->
+    <section id="blackjack">
+      <h2>Blackjack</h2>
+      <button onclick="startBlackjack()">🎮 Inizia</button>
+      <div id="blackjack-area"></div>
+    </section>
+
+    <section id="roulette">
+  <h2>Roulette</h2>
+
+  <div id="roulette-area">
+    <div class="roulette-table">
+      <!-- Numero 0 -->
+      <div class="roulette-row">
+        <div class="roulette-cell green" onclick="selectBet('0')">0</div>
+      </div>
+
+      <!-- Griglia 3 colonne x 12 righe -->
+      <div class="roulette-grid">
+        <!-- Generata dinamicamente da JS -->
+      </div>
+
+      <!-- Sezioni speciali -->
+      <div class="roulette-row special">
+        <div class="roulette-cell" onclick="selectBet('1st 12')">1st 1/12</div>
+        <div class="roulette-cell" onclick="selectBet('2nd 12')">2nd 13/24</div>
+        <div class="roulette-cell" onclick="selectBet('3rd 12')">3rd 25/36</div>
+        <div class="roulette-cell" onclick="selectBet('EVEN')">PARI</div>
+        <div class="roulette-cell" onclick="selectBet('ODD')">DISPARI</div>
+        <div class="roulette-cell red" onclick="selectBet('rosso')">🔴</div>
+        <div class="roulette-cell black" onclick="selectBet('nero')">⚫</div>
+      </div>
+    </div>
+
+    <p id="selected-bet">Nessuna puntata selezionata</p>
+
+    <!-- 💶 Selettore puntata -->
+    <div id="bet-selector">
+      <p id="selected-amount">Puntata: 5€</p>
+      <div>
+        <button onclick="setRouletteAmount(5)">5€</button>
+        <button onclick="setRouletteAmount(10)">10€</button>
+        <button onclick="setRouletteAmount(15)">15€</button>
+        <button onclick="setRouletteAmount(20)">20€</button>
+        <button onclick="setRouletteAmount(50)">50€</button>
+        <button onclick="setRouletteAmount(100)">100€</button>
+        <button onclick="setRouletteAmount(200)">200€</button>
+        <button onclick="setRouletteAmount(500)">500€</button>
+      </div>
+    </div>
+
+    <button onclick="spinRoulette()">🎡 Gira!</button>
+    <canvas id="roulette-canvas" width="300" height="300"></canvas>
+    <div id="roulette-result"></div>
+  </div>
+</section>
+    <!-- 🏆 Leaderboard -->
+    <section id="leaderboard">
+      <h2>Podio Settimanale</h2>
+      <div id="leaderboard-content"></div>
+      <button onclick="resetLeaderboard()">🔄 Reset Podio</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
